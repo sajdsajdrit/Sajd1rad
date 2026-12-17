@@ -1,0 +1,322 @@
+local Players = game:GetService("Players")
+local SoundService = game:GetService("SoundService")
+local player = Players.LocalPlayer
+
+local sg = Instance.new("ScreenGui")
+sg.Name = "SajidIraqiFullMusicHub"
+sg.ResetOnSpawn = false
+sg.Parent = player:WaitForChild("PlayerGui")
+
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(0, 95, 0, 30)
+toggleBtn.Position = UDim2.new(0, 16, 0.22, 0)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(100, 38, 190)
+toggleBtn.BorderSizePixel = 0
+toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleBtn.TextSize = 12
+toggleBtn.Font = Enum.Font.GothamBold
+toggleBtn.Text = "إخفاء اللوحة"
+toggleBtn.Parent = sg
+
+local panel = Instance.new("Frame")
+panel.Size = UDim2.new(0, 280, 0, 392)
+panel.Position = UDim2.new(0, 16, 0.22, 36)
+panel.BackgroundColor3 = Color3.fromRGB(25, 13, 42)
+panel.BorderSizePixel = 0
+panel.Active = true
+panel.Draggable = true
+panel.Parent = sg
+
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, -16, 0, 32)
+topBar.Position = UDim2.new(0, 8, 0, 8)
+topBar.BackgroundColor3 = Color3.fromRGB(70, 25, 136)
+topBar.BorderSizePixel = 0
+topBar.Parent = panel
+
+local creditLbl = Instance.new("TextLabel")
+creditLbl.Size = UDim2.new(1, 0, 1, 0)
+creditLbl.BackgroundTransparency = 1
+creditLbl.TextColor3 = Color3.fromRGB(246, 234, 255)
+creditLbl.TextSize = 13
+creditLbl.Font = Enum.Font.GothamBold
+creditLbl.Text = "حقوق: ساجد عراقي"
+creditLbl.Parent = topBar
+
+local nowPlayingLbl = Instance.new("TextLabel")
+nowPlayingLbl.Size = UDim2.new(1, -16, 0, 32)
+nowPlayingLbl.Position = UDim2.new(0, 8, 0, 46)
+nowPlayingLbl.BackgroundColor3 = Color3.fromRGB(40, 20, 68)
+nowPlayingLbl.BorderSizePixel = 0
+nowPlayingLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+nowPlayingLbl.TextSize = 12
+nowPlayingLbl.Font = Enum.Font.GothamBold
+nowPlayingLbl.TextWrapped = true
+nowPlayingLbl.Text = "المحدد: -"
+nowPlayingLbl.Parent = panel
+
+local customBox = Instance.new("TextBox")
+customBox.Size = UDim2.new(1, -96, 0, 30)
+customBox.Position = UDim2.new(0, 8, 0, 84)
+customBox.BackgroundColor3 = Color3.fromRGB(48, 25, 82)
+customBox.BorderSizePixel = 0
+customBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+customBox.PlaceholderColor3 = Color3.fromRGB(190, 165, 225)
+customBox.PlaceholderText = "الصق أي ID هنا..."
+customBox.Text = ""
+customBox.ClearTextOnFocus = false
+customBox.TextSize = 11
+customBox.Font = Enum.Font.GothamBold
+customBox.Parent = panel
+
+local customPlayBtn = Instance.new("TextButton")
+customPlayBtn.Size = UDim2.new(0, 82, 0, 30)
+customPlayBtn.Position = UDim2.new(1, -90, 0, 84)
+customPlayBtn.BackgroundColor3 = Color3.fromRGB(130, 50, 235)
+customPlayBtn.BorderSizePixel = 0
+customPlayBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+customPlayBtn.TextSize = 11
+customPlayBtn.Font = Enum.Font.GothamBold
+customPlayBtn.Text = "شغّل ID"
+customPlayBtn.Parent = panel
+
+local listFrame = Instance.new("ScrollingFrame")
+listFrame.Size = UDim2.new(1, -16, 0, 152)
+listFrame.Position = UDim2.new(0, 8, 0, 120)
+listFrame.BackgroundColor3 = Color3.fromRGB(34, 18, 58)
+listFrame.BorderSizePixel = 0
+listFrame.ScrollBarThickness = 5
+listFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+listFrame.Parent = panel
+
+local listLayout = Instance.new("UIListLayout")
+listLayout.Padding = UDim.new(0, 5)
+listLayout.Parent = listFrame
+
+local playPauseBtn = Instance.new("TextButton")
+playPauseBtn.Size = UDim2.new(0.48, -10, 0, 32)
+playPauseBtn.Position = UDim2.new(0, 8, 0, 280)
+playPauseBtn.BackgroundColor3 = Color3.fromRGB(125, 48, 225)
+playPauseBtn.BorderSizePixel = 0
+playPauseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+playPauseBtn.TextSize = 12
+playPauseBtn.Font = Enum.Font.GothamBold
+playPauseBtn.Text = "تشغيل"
+playPauseBtn.Parent = panel
+
+local restartBtn = Instance.new("TextButton")
+restartBtn.Size = UDim2.new(0.48, -10, 0, 32)
+restartBtn.Position = UDim2.new(0.52, 2, 0, 280)
+restartBtn.BackgroundColor3 = Color3.fromRGB(82, 36, 150)
+restartBtn.BorderSizePixel = 0
+restartBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+restartBtn.TextSize = 12
+restartBtn.Font = Enum.Font.GothamBold
+restartBtn.Text = "إعادة من البداية"
+restartBtn.Parent = panel
+
+local prevBtn = Instance.new("TextButton")
+prevBtn.Size = UDim2.new(0.31, -6, 0, 28)
+prevBtn.Position = UDim2.new(0, 8, 0, 318)
+prevBtn.BackgroundColor3 = Color3.fromRGB(62, 28, 115)
+prevBtn.BorderSizePixel = 0
+prevBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+prevBtn.TextSize = 11
+prevBtn.Font = Enum.Font.GothamBold
+prevBtn.Text = "السابق"
+prevBtn.Parent = panel
+
+local loopBtn = Instance.new("TextButton")
+loopBtn.Size = UDim2.new(0.32, -6, 0, 28)
+loopBtn.Position = UDim2.new(0.34, 0, 0, 318)
+loopBtn.BackgroundColor3 = Color3.fromRGB(98, 42, 180)
+loopBtn.BorderSizePixel = 0
+loopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+loopBtn.TextSize = 11
+loopBtn.Font = Enum.Font.GothamBold
+loopBtn.Text = "تكرار: مفعل"
+loopBtn.Parent = panel
+
+local nextBtn = Instance.new("TextButton")
+nextBtn.Size = UDim2.new(0.31, -6, 0, 28)
+nextBtn.Position = UDim2.new(0.68, 0, 0, 318)
+nextBtn.BackgroundColor3 = Color3.fromRGB(62, 28, 115)
+nextBtn.BorderSizePixel = 0
+nextBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+nextBtn.TextSize = 11
+nextBtn.Font = Enum.Font.GothamBold
+nextBtn.Text = "التالي"
+nextBtn.Parent = panel
+
+local volDownBtn = Instance.new("TextButton")
+volDownBtn.Size = UDim2.new(0, 38, 0, 28)
+volDownBtn.Position = UDim2.new(0, 8, 0, 353)
+volDownBtn.BackgroundColor3 = Color3.fromRGB(75, 32, 138)
+volDownBtn.BorderSizePixel = 0
+volDownBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+volDownBtn.TextSize = 14
+volDownBtn.Font = Enum.Font.GothamBold
+volDownBtn.Text = "-"
+volDownBtn.Parent = panel
+
+local volLbl = Instance.new("TextLabel")
+volLbl.Size = UDim2.new(1, -104, 0, 28)
+volLbl.Position = UDim2.new(0, 52, 0, 353)
+volLbl.BackgroundColor3 = Color3.fromRGB(42, 20, 72)
+volLbl.BorderSizePixel = 0
+volLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+volLbl.TextSize = 12
+volLbl.Font = Enum.Font.GothamBold
+volLbl.Text = "الصوت: 100%"
+volLbl.Parent = panel
+
+local volUpBtn = Instance.new("TextButton")
+volUpBtn.Size = UDim2.new(0, 38, 0, 28)
+volUpBtn.Position = UDim2.new(1, -46, 0, 353)
+volUpBtn.BackgroundColor3 = Color3.fromRGB(75, 32, 138)
+volUpBtn.BorderSizePixel = 0
+volUpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+volUpBtn.TextSize = 14
+volUpBtn.Font = Enum.Font.GothamBold
+volUpBtn.Text = "+"
+volUpBtn.Parent = panel
+
+local songs = {
+	{name = "عود سعودي", id = "rbxassetid://122191186333020"},
+	{name = "وكر عصفور", id = "rbxassetid://94943308357738"},
+	{name = "عليا تحني لوكان يادنيا", id = "rbxassetid://124123680327164"},
+	{name = "اغنيه اطفال", id = "rbxassetid://90390662535"},
+	{name = "اغنيه اجنبية", id = "rbxassetid://106038920054979"},
+	{name = "اغنيه اجنبية 2", id = "rbxassetid://135609653444873"},
+	{name = "اجنبي حماسي", id = "rbxassetid://125636136707501"},
+	{name = "الله وسوريا بشار", id = "rbxassetid://131070552720374"},
+	{name = "ميت اني من فركاك", id = "rbxassetid://98313375960954"},
+	{name = "ليبي علمني فهمني", id = "rbxassetid://126189830749452"},
+	{name = "سعودي", id = "rbxassetid://107273226047360"},
+	{name = "قران سوره ياسين", id = "rbxassetid://133566670320108"}
+}
+
+local currentIndex = 1
+local customActiveName = nil
+local songButtons = {}
+
+local sound = Instance.new("Sound")
+sound.Name = "SajidIraqiPanelSound"
+sound.SoundId = songs[currentIndex].id
+sound.Volume = 1
+sound.Looped = true
+sound.Parent = SoundService
+
+local function updateUI()
+	local activeTitle = customActiveName or songs[currentIndex].name
+	nowPlayingLbl.Text = (sound.IsPlaying and "يعمل الآن: " or "محدد: ") .. activeTitle
+	playPauseBtn.Text = sound.IsPlaying and "إيقاف" or "تشغيل"
+	loopBtn.Text = sound.Looped and "تكرار: مفعل" or "تكرار: مغلق"
+	volLbl.Text = "الصوت: " .. tostring(math.floor(sound.Volume * 100 + 0.5)) .. "%"
+
+	for i, btn in ipairs(songButtons) do
+		if not customActiveName and i == currentIndex then
+			btn.BackgroundColor3 = Color3.fromRGB(135, 52, 238)
+		else
+			btn.BackgroundColor3 = Color3.fromRGB(52, 26, 92)
+		end
+	end
+end
+
+local function selectAndPlay(idx, autoPlay)
+	if idx < 1 then
+		idx = #songs
+	elseif idx > #songs then
+		idx = 1
+	end
+	customActiveName = nil
+	currentIndex = idx
+	sound:Stop()
+	sound.TimePosition = 0
+	sound.SoundId = songs[currentIndex].id
+	if autoPlay then
+		sound:Play()
+	end
+	updateUI()
+end
+
+customPlayBtn.MouseButton1Click:Connect(function()
+	local digits = customBox.Text:match("%d+")
+	if not digits then
+		nowPlayingLbl.Text = "اكتب رقم ID صحيح أولاً"
+		return
+	end
+	customActiveName = "ID خاص (" .. digits .. ")"
+	sound:Stop()
+	sound.TimePosition = 0
+	sound.SoundId = "rbxassetid://" .. digits
+	sound:Play()
+	updateUI()
+end)
+
+for i, item in ipairs(songs) do
+	local rowBtn = Instance.new("TextButton")
+	rowBtn.Size = UDim2.new(1, -10, 0, 28)
+	rowBtn.BackgroundColor3 = Color3.fromRGB(52, 26, 92)
+	rowBtn.BorderSizePixel = 0
+	rowBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	rowBtn.TextSize = 11
+	rowBtn.Font = Enum.Font.GothamBold
+	rowBtn.TextXAlignment = Enum.TextXAlignment.Left
+	rowBtn.Text = "  " .. tostring(i) .. ". " .. item.name
+	rowBtn.Parent = listFrame
+	songButtons[i] = rowBtn
+
+	rowBtn.MouseButton1Click:Connect(function()
+		selectAndPlay(i, true)
+	end)
+end
+
+listFrame.CanvasSize = UDim2.new(0, 0, 0, #songs * 33)
+
+playPauseBtn.MouseButton1Click:Connect(function()
+	if sound.IsPlaying then
+		sound:Pause()
+	else
+		sound:Play()
+	end
+	updateUI()
+end)
+
+restartBtn.MouseButton1Click:Connect(function()
+	sound.TimePosition = 0
+	sound:Play()
+	updateUI()
+end)
+
+prevBtn.MouseButton1Click:Connect(function()
+	selectAndPlay(currentIndex - 1, sound.IsPlaying)
+end)
+
+nextBtn.MouseButton1Click:Connect(function()
+	selectAndPlay(currentIndex + 1, sound.IsPlaying)
+end)
+
+loopBtn.MouseButton1Click:Connect(function()
+	sound.Looped = not sound.Looped
+	updateUI()
+end)
+
+volDownBtn.MouseButton1Click:Connect(function()
+	sound.Volume = math.clamp(sound.Volume - 0.1, 0, 2)
+	updateUI()
+end)
+
+volUpBtn.MouseButton1Click:Connect(function()
+	sound.Volume = math.clamp(sound.Volume + 0.1, 0, 2)
+	updateUI()
+end)
+
+local isOpen = true
+toggleBtn.MouseButton1Click:Connect(function()
+	isOpen = not isOpen
+	panel.Visible = isOpen
+	toggleBtn.Text = isOpen and "إخفاء اللوحة" or "إظهار اللوحة"
+end)
+
+updateUI()
